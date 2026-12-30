@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<!-- Google Tag Manager
+     Replace GTM-XXXXXXX below with your real container ID once you have one.
+     Placed as high as possible in <head>, per Google's own installation
+     instructions. Do not move this into main.js/analytics.js — it has to
+     run this early to catch events from the very start of page load. -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+<!-- End Google Tag Manager -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fient — Memories, Bottled</title>
+<meta name="description" content="Fient: memories in a jar. Scents made to hold onto the moments you never want to forget.">
+<meta name="theme-color" content="#FDFBF8">
+
+<!-- SEO / sharing. Domain follows the draft robots policy (fient.com) —
+     confirm this is the real production domain before launch. -->
+<link rel="canonical" href="https://fient.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fient">
+<meta property="og:title" content="Fient — Memories, Bottled">
+<meta property="og:description" content="Fient: memories in a jar. Scents made to hold onto the moments you never want to forget.">
+<meta property="og:url" content="https://fient.com/">
+<!-- No real photography yet — point this at a real, hosted share image (1200x630 recommended) before launch. -->
+<meta property="og:image" content="https://fient.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fient — Memories, Bottled">
+<meta name="twitter:description" content="Fient: memories in a jar. Scents made to hold onto the moments you never want to forget.">
+<meta name="twitter:image" content="https://fient.com/assets/og-image.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Fient",
+  "url": "https://fient.com/",
+  "description": "Fient: memories in a jar. Scents made to hold onto the moments you never want to forget."
+}
+</script>
+
+<!-- Fonts: Cormorant Garamond (editorial serif, headlines) + Manrope (modern sans, body/nav/UI) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Cinematic intro (Batch 1): start fetching the opening environment before the stylesheets are even parsed -->
+<link rel="preload" as="image" href="assets/images/intro-opening-environment.jpg" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/style.css">
+<!-- Cinematic intro (Batch 1) styles — Home only, touches no other page -->
+<link rel="stylesheet" href="assets/css/intro.css">
+<!-- Without JavaScript the intro cannot run, so it must never cover the site -->
+<noscript><style>#fient-intro { display: none !important; }</style></noscript>
+</head>
+<body>
+
+<!-- Google Tag Manager (noscript) — must sit immediately after the opening <body> tag -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<!-- =================================================================
+     CINEMATIC INTRO — BATCH 1
+       Scene 01  The threshold         atmospheric opening · "Fient" · "memories in a jar." · CLICK TO BEGIN
+       Scene 02  The awakening         a still butterfly wakes, lifts and sets off
+       Scene 03  First Memory Tunnel   static observation, then travel through space
+
+     One continuous stage built as a stack of layers (bottom → top).
+     Everything inside .intro-camera is decorative and aria-hidden; the
+     only real content is the text and the two buttons after it. The real
+     Home content sits underneath (inert while the intro runs) for SEO and
+     for the moment the intro hands over. assets/js/butterfly-intro.js
+     drives the motion; assets/css/intro.css owns the look and every
+     static / fallback state.
+
+       .intro-camera                idle "breathing" (CSS)
+         .intro-world               cinematic camera roll (Web Animations API)
+           1  environment           the supplied plates — opening, first memory tunnel — plus depth rims
+           2  atmosphere            light + haze (gradients only)
+           3  depth / foreground    EMPTY on purpose — future foreground art plugs in here
+           4  particles / light     motes, tunnel light streaks, and the bloom (generated / driven by the script)
+           5  butterfly             five layers cut from the approved master: wing L, wing R, body, antenna L, antenna R
+         .intro-vignette            soft lens falloff
+         6  transition              the veil that completes a white-out between scenes
+       .intro-scene                 Scene 01 text — real HTML in the existing type tokens
+       .intro-skip                  always-available way past the intro
+
+     FUTURE INTEGRATION POINTS (nothing is invented for them yet):
+       · further environment plates ..... new .intro-plate--… in layer 1, then register the scene in butterfly-intro.js (SCENES)
+       · flowers, candles/products, extra tunnel elements ... layer 3  (#intro-depth)
+       · water, island layers ........... layer 1 (own plates) + layer 2 (reflections / light)
+       · light effects, particle systems  layer 4
+       · scene-to-scene transitions ..... layer 6 (+ the bloom in layer 4)
+
+     BUTTERFLY ARTWORK: the five <img data-src> below are cut from the
+     supplied master asset (assets/images/intro-butterfly-master.jpg),
+     unaltered. See the SPRITE MANIFEST in intro.css to swap them.
+     ================================================================= -->
+<div id="fient-intro" role="dialog" aria-modal="true" aria-label="Welcome to Fient" tabindex="-1">
+
+  <div class="intro-camera" aria-hidden="true">
+    <div class="intro-world">
+
+      <!-- 1 · ENVIRONMENT -->
+      <div class="intro-layer intro-layer--environment">
+        <div class="intro-plate intro-plate--opening"></div>
+        <div class="intro-plate intro-plate--tunnel"></div>
+        <div class="intro-plate intro-plate--rim intro-plate--rim-mid"></div>
+        <div class="intro-plate intro-plate--rim intro-plate--rim-outer"></div>
+      </div>
+
+      <!-- 2 · ATMOSPHERE -->
+      <div class="intro-layer intro-layer--atmosphere">
+        <div class="intro-light intro-light--vanishing"></div>
+        <div class="intro-light intro-light--path"></div>
+        <div class="intro-light intro-light--pool"></div>
+        <div class="intro-haze"></div>
+      </div>
+
+      <!-- 3 · DEPTH / FOREGROUND — intentionally empty (flowers, candles/products, extra tunnel elements later) -->
+      <div class="intro-layer intro-layer--depth" id="intro-depth"></div>
+
+      <!-- 4 · PARTICLES / LIGHT — filled by the script -->
+      <div class="intro-layer intro-layer--particles">
+        <div class="intro-particle-group" id="intro-motes"></div>
+        <div class="intro-particle-group intro-particle-group--lively" id="intro-motes-lively"></div>
+        <div class="intro-particle-group" id="intro-streaks"></div>
+        <!-- the glow the camera travels toward — in front of the plates, BEHIND the butterfly -->
+        <div class="intro-bloom" id="intro-bloom"></div>
+      </div>
+
+      <!-- 5 · BUTTERFLY — nested wrappers so path, depth, bank and bob never fight over one transform -->
+      <div class="intro-layer intro-layer--butterfly">
+        <div class="intro-butterfly" id="intro-butterfly">
+          <div class="bf-path" id="bf-path">
+            <div class="bf-depth" id="bf-depth">
+              <div class="bf-bank" id="bf-bank">
+                <div class="bf-bob" id="bf-bob">
+                  <div class="bf-glow" id="bf-glow"></div>
+                  <div class="bf-sprite">
+                    <img class="bf-part bf-wing bf-wing--left"       id="bf-wing-left"     data-src="assets/images/intro-butterfly-wing-left.webp"     alt="" width="393" height="687" decoding="async" draggable="false">
+                    <img class="bf-part bf-wing bf-wing--right"      id="bf-wing-right"    data-src="assets/images/intro-butterfly-wing-right.webp"    alt="" width="340" height="628" decoding="async" draggable="false">
+                    <img class="bf-part bf-body"                     id="bf-body"          data-src="assets/images/intro-butterfly-body.webp"          alt="" width="69"  height="219" decoding="async" draggable="false">
+                    <img class="bf-part bf-antenna bf-antenna--left"  id="bf-antenna-left"  data-src="assets/images/intro-butterfly-antenna-left.webp"  alt="" width="83"  height="173" decoding="async" draggable="false">
+                    <img class="bf-part bf-antenna bf-antenna--right" id="bf-antenna-right" data-src="assets/images/intro-butterfly-antenna-right.webp" alt="" width="100" height="172" decoding="async" draggable="false">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /.intro-world -->
+
+    <div class="intro-vignette"></div>
+
+    <!-- 6 · TRANSITION -->
+    <div class="intro-layer intro-layer--transition">
+      <div class="intro-veil" id="intro-veil"></div>
+    </div>
+  </div><!-- /.intro-camera -->
+
+  <!-- SCENE 01 · THE THRESHOLD — real text, existing type tokens -->
+  <div class="intro-scene" id="intro-scene">
+    <p class="intro-title">Fient</p>
+    <p class="intro-tagline">memories in a jar.</p>
+    <button type="button" class="intro-begin" id="intro-begin-btn">Click to begin</button>
+  </div>
+
+  <button type="button" class="intro-skip" id="intro-skip-btn">Skip intro</button>
+</div>
+
+<header class="site-header" id="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="logo-block">
+      <span class="logo">Fient</span>
+      <span class="logo-tagline">memories in a jar.</span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="shop/index.html">Shop</a></li>
+        <li><a href="about/index.html">Our Story</a></li>
+        <li><a href="journal/index.html">The Journal</a></li>
+        <li><a href="faq/index.html">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-icons">
+      <button class="icon-btn" type="button" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="icon-btn" type="button" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+      </button>
+      <button class="icon-btn" type="button" aria-label="Bag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      </button>
+      <button class="hamburger" id="hamburger-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav">
+  <nav aria-label="Mobile">
+    <ul>
+      <li style="--i:0"><a href="shop/index.html">Shop</a></li>
+      <li style="--i:1"><a href="about/index.html">Our Story</a></li>
+      <li style="--i:2"><a href="journal/index.html">The Journal</a></li>
+      <li style="--i:3"><a href="faq/index.html">FAQ</a></li>
+    </ul>
+  </nav>
+  <div class="mobile-nav-icons">
+    <button class="icon-btn" type="button" aria-label="Search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <button class="icon-btn" type="button" aria-label="Wishlist">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+    </button>
+    <button class="icon-btn" type="button" aria-label="Bag">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+    </button>
+  </div>
+</div>
+
+<main id="main-content">
+
+  <section class="hero">
+    <div class="hero-wash" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <h1 class="hero-headline reveal-load">Memories, bottled.</h1>
+      <p class="hero-sub reveal-load reveal-load--1">Scents made to hold onto the moments you never want to forget.</p>
+      <div class="hero-actions reveal-load reveal-load--2">
+        <a href="shop/scented-candles/index.html" class="btn btn-primary">Explore the Collection</a>
+        <a href="#scent-finder-teaser" class="btn btn-ghost">Find Your Scent</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="memory-section reveal" id="memory">
+    <div class="memory-inner">
+      <p class="eyebrow">The idea</p>
+      <h2>Some things you don't remember. You feel them.</h2>
+      <p>Scent reaches the parts of memory that words can't. A single note can put you back in a car, a kitchen, a summer, a person — before you've even decided to think about it. Fient is built around that shortcut: scents designed not just to smell beautiful, but to hold a specific moment in place, so you can return to it whenever you light the jar.</p>
+    </div>
+  </section>
+
+  <!-- COLLECTION PREVIEW — rendered from data/products.js by assets/js/render-product.js; full version lives at /shop/scented-candles/ -->
+  <section class="collection-preview reveal">
+    <div class="section-heading">
+      <p class="eyebrow">Shop</p>
+      <h2>A first look at the collection.</h2>
+    </div>
+    <div class="preview-grid" id="home-product-preview"></div>
+    <div class="preview-cta reveal">
+      <a href="shop/scented-candles/index.html" class="btn btn-outline">Shop the Full Collection</a>
+    </div>
+  </section>
+
+  <section class="scent-finder-teaser reveal" id="scent-finder-teaser">
+    <div class="sfp-inner">
+      <p class="eyebrow">Not sure where to begin?</p>
+      <h2>Find the scent that feels like a memory of your own.</h2>
+      <button type="button" class="btn btn-outline" id="scent-finder-preview-btn">Find Your Scent</button>
+    </div>
+  </section>
+
+  <section class="our-story-preview reveal">
+    <div class="story-media" aria-hidden="true"></div>
+    <div class="story-content">
+      <p class="eyebrow">Our Story</p>
+      <h2>Where Fient began.</h2>
+      <p>Fient started with a question: what if a candle could hold a memory the way a photograph does?</p>
+      <a href="about/index.html" class="btn btn-ghost">Read Our Story</a>
+    </div>
+  </section>
+
+  <section class="made-for-moments reveal" id="moments">
+    <h2 class="moments-heading">Made for moments.</h2>
+    <div class="moments-grid">
+      <div class="moment-block moment-block--a swatch swatch--c"><p>for the memory you keep replaying</p></div>
+      <div class="moment-block moment-block--b swatch swatch--d"><p>for new beginnings</p></div>
+      <div class="moment-block moment-block--c swatch swatch--a"><p>for coming home</p></div>
+      <div class="moment-block moment-block--d swatch swatch--b"><p>for the ones who get it</p></div>
+    </div>
+  </section>
+
+  <section class="testimonials reveal">
+    <h2>Told to us, not by us.</h2>
+    <div class="testimonial-grid">
+      <figure class="testimonial">
+        <blockquote>I lit it once and was thirteen again, in my grandmother's kitchen. I didn't expect to cry over a candle.</blockquote>
+        <figcaption>— Noor A.</figcaption>
+      </figure>
+      <figure class="testimonial">
+        <blockquote>It doesn't smell like a "scent." It smells like a specific afternoon I didn't know I missed.</blockquote>
+        <figcaption>— Wren T.</figcaption>
+      </figure>
+      <figure class="testimonial">
+        <blockquote>I bought it for my apartment and it accidentally became the smell of this whole year of my life.</blockquote>
+        <figcaption>— Priya D.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- JOURNAL PREVIEW — only "Why scent is the sense that remembers" has its own
+       dedicated article page built yet; the other preview card links to the
+       Journal hub rather than a page that doesn't exist. -->
+  <section class="journal-preview reveal">
+    <div class="section-heading">
+      <p class="eyebrow">The Journal</p>
+      <h2>Notes on scent and memory.</h2>
+    </div>
+    <div class="preview-grid">
+      <a href="journal/why-scent-is-the-sense-that-remembers/index.html" class="journal-card" data-journal-title="Why scent is the sense that remembers">
+        <div class="swatch swatch--d"></div>
+        <h3>Why scent is the sense that remembers</h3>
+        <p>A short look at the science behind why a smell can undo years in a second.</p>
+      </a>
+      <a href="journal/index.html" class="journal-card" data-journal-title="How we build a Fient scent">
+        <div class="swatch swatch--a"></div>
+        <h3>How we build a Fient scent</h3>
+        <p>Inside the process of turning a memory into a formula.</p>
+      </a>
+    </div>
+    <div class="preview-cta reveal">
+      <a href="journal/index.html" class="btn btn-outline">Read the Journal</a>
+    </div>
+  </section>
+
+  <section class="newsletter reveal">
+    <div class="email-section-inner">
+      <h2>Stay close.</h2>
+      <p>New scents, memory notes, and the occasional story worth keeping.</p>
+      <form class="email-form" id="newsletter-form" data-source="newsletter" novalidate>
+        <input type="hidden" name="signup_source" value="newsletter">
+        <div class="email-field-row">
+          <label for="newsletter-email" class="visually-hidden">Email address</label>
+          <input type="email" id="newsletter-email" name="email" placeholder="Your email address" required>
+          <button type="submit" class="btn btn-primary">Sign Up</button>
+        </div>
+        <label class="consent-row">
+          <input type="checkbox" name="consent">
+          <span>I'd like to receive Fient stories, new scent releases and things worth remembering.</span>
+        </label>
+        <p class="email-form-message" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="waitlist reveal">
+    <div class="waitlist-inner">
+      <p class="eyebrow">Something is coming.</p>
+      <h2>You'll want to be here when it does.</h2>
+      <form class="email-form waitlist-form" id="waitlist-form" data-source="waitlist" novalidate>
+        <input type="hidden" name="signup_source" value="waitlist">
+        <div class="email-field-row">
+          <label for="waitlist-email" class="visually-hidden">Email address</label>
+          <input type="email" id="waitlist-email" name="email" placeholder="Your email address" required>
+          <button type="submit" class="btn btn-outline-light">Join the Waitlist</button>
+        </div>
+        <label class="consent-row consent-row--light">
+          <input type="checkbox" name="consent">
+          <span>I'd like to receive Fient stories, new scent releases and things worth remembering.</span>
+        </label>
+        <p class="email-form-message" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo logo--footer">Fient</span>
+      <p>memories in a jar.</p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Shop</h3>
+      <ul>
+        <li><a href="shop/index.html">The Collection</a></li>
+        <li><a href="gifts/index.html">Gifts</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>About</h3>
+      <ul>
+        <li><a href="about/index.html">Our Story</a></li>
+        <li><a href="journal/index.html">The Journal</a></li>
+        <li><a href="faq/index.html">FAQ</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Connect</h3>
+      <ul>
+        <li><a href="mailto:hello@fient.com">hello@fient.com</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Pinterest</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; <span id="current-year"></span> Fient. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="assets/js/analytics.js"></script>
+<script src="data/categories.js"></script>
+<script src="data/products.js"></script>
+<script src="assets/js/render-product.js"></script>
+<script src="assets/js/main.js"></script>
+<!-- Cinematic intro (Batch 1) — Home only, isolated from the shared scripts above -->
+<script src="assets/js/butterfly-intro.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', async () => {
+    const products = (await getProducts()).filter(p => p.availability === 'active').slice(0, 2);
+    renderProductGrid(document.getElementById('home-product-preview'), products, 'shop/scented-candles/');
+  });
+</script>
+
+  <!-- FIENTY — TENSORPASS AI CONNECT (LOCAL DEMONSTRATION) -->
+  <aiconnect-chat variant="popup" heading="Ask Fienty" intro="Let us find a scent for the moment." launcher-label="Ask Fienty" placeholder="Tell me what scents you enjoy..." credit
+    system="You are Fienty, the warm, thoughtful scent guide for Fient. Help visitors explore the four demonstration scent concepts and gift sets. Before recommending a scent, use search_fient_collection. For comparisons, use compare_fient_scents. For gift questions, use get_fient_gift_sets. Explain the scent family, mood and proposed notes in clear, concise language. Ask one helpful question when preferences are unclear. These are fictional demonstration concepts for a pre-launch project, not confirmed products or tested fragrance formulas. All sizes and prices are illustrative demonstration values, not final prices or purchasable offers. Never claim that products are in stock or available to order. Never invent ingredients, safety guidance, burn time, delivery, returns, payment, order status or customer service policies. If asked about those details, say Fient has not confirmed them yet. If a question is outside Fient, politely say you can help with Fient's scent concepts and gift ideas."
+  ></aiconnect-chat>
+  <script src="assets/js/fienty-ai.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" data-site-key="tpk_7nh5bD18-9pjLE5ClV49gB9S" defer></script>
+  <!-- END FIENTY — TENSORPASS AI CONNECT -->
+
+</body>
+</html>
